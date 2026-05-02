@@ -270,9 +270,6 @@ const pagination = reactive({
 
 const tableData = ref([])
 
-const isEdit = computed(() => !!form.value.id)
-const dialogTitle = computed(() => isEdit.value ? '编辑入库单' : '新增入库单')
-
 const defaultForm = {
   id: null,
   type: 1,
@@ -283,6 +280,9 @@ const defaultForm = {
 }
 
 const form = reactive({ ...defaultForm })
+
+const isEdit = computed(() => !!form.id)
+const dialogTitle = computed(() => isEdit.value ? '编辑入库单' : '新增入库单')
 
 const rules = {
   type: [{ required: true, message: '请选择入库类型', trigger: 'change' }],

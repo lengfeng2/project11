@@ -232,9 +232,6 @@ const pagination = reactive({
 
 const tableData = ref([])
 
-const isEdit = computed(() => !!form.value.id)
-const dialogTitle = computed(() => isEdit.value ? '编辑调拨单' : '新增调拨单')
-
 const defaultForm = {
   id: null,
   fromWarehouseId: null,
@@ -244,6 +241,9 @@ const defaultForm = {
 }
 
 const form = reactive({ ...defaultForm })
+
+const isEdit = computed(() => !!form.id)
+const dialogTitle = computed(() => isEdit.value ? '编辑调拨单' : '新增调拨单')
 
 const rules = {
   fromWarehouseId: [{ required: true, message: '请选择调出仓库', trigger: 'change' }],

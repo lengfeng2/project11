@@ -140,9 +140,6 @@ const pagination = reactive({
 
 const tableData = ref([])
 
-const isEdit = computed(() => !!form.value.id)
-const dialogTitle = computed(() => isEdit.value ? '编辑分类' : '新增分类')
-
 const defaultForm = {
   id: null,
   code: '',
@@ -152,6 +149,9 @@ const defaultForm = {
 }
 
 const form = reactive({ ...defaultForm })
+
+const isEdit = computed(() => !!form.id)
+const dialogTitle = computed(() => isEdit.value ? '编辑分类' : '新增分类')
 
 const rules = {
   code: [{ required: true, message: '请输入分类编码', trigger: 'blur' }],

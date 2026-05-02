@@ -200,9 +200,6 @@ const pagination = reactive({
 
 const tableData = ref([])
 
-const isEdit = computed(() => !!form.value.id)
-const dialogTitle = computed(() => isEdit.value ? '编辑用户' : '新增用户')
-
 const roles = [
   { id: 1, name: '系统管理员' },
   { id: 2, name: '仓库管理员' },
@@ -223,6 +220,9 @@ const defaultForm = {
 }
 
 const form = reactive({ ...defaultForm })
+
+const isEdit = computed(() => !!form.id)
+const dialogTitle = computed(() => isEdit.value ? '编辑用户' : '新增用户')
 
 const validatePass = (rule, value, callback) => {
   if (value === '') {
