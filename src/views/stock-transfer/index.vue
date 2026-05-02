@@ -203,6 +203,38 @@
         <el-button type="primary" :loading="submitLoading" @click="handleSubmit">确定</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog
+      v-model="viewDialogVisible"
+      title="调拨单详情"
+      width="700px"
+      :close-on-click-modal="false"
+    >
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="单据编号">{{ viewData.orderNo }}</el-descriptions-item>
+        <el-descriptions-item label="调拨数量">{{ viewData.totalQty }}</el-descriptions-item>
+        <el-descriptions-item label="调出仓库">{{ viewData.fromWarehouseName }}</el-descriptions-item>
+        <el-descriptions-item label="调入仓库">{{ viewData.toWarehouseName }}</el-descriptions-item>
+        <el-descriptions-item label="状态">
+          <el-tag :type="getStatusType(viewData.status)">{{ viewData.statusName }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="制单人">{{ viewData.createUser }}</el-descriptions-item>
+        <el-descriptions-item label="制单时间">{{ viewData.createTime }}</el-descriptions-item>
+        <el-descriptions-item label="审核时间">{{ viewData.auditTime || '未审核' }}</el-descriptions-item>
+        <el-descriptions-item label="备注" :span="2">{{ viewData.remark || '无' }}</el-descriptions-item>
+      </el-descriptions>
+      <div style="margin-top: 20px;">
+        <div style="margin-bottom: 10px; font-weight: bold;">调拨明细：</div>
+        <el-table :data="viewDetails" border style="width: 100%">
+          <el-table-column prop="productName" label="商品名称" min-width="150" />
+          <el-table-column prop="productCode" label="商品编码" width="120" />
+          <el-table-column prop="quantity" label="数量" width="80" align="center" />
+        </el-table>
+      </div>
+      <template #footer>
+        <el-button @click="viewDialogVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -214,7 +246,11 @@ import { mockStockTransfer, mockWarehouses, mockProducts, getMockList } from '@/
 const loading = ref(false)
 const submitLoading = ref(false)
 const dialogVisible = ref(false)
+const viewDialogVisible = ref(false)
 const formRef = ref(null)
+
+const viewData = ref({})
+const viewDetails = ref([])
 
 const warehouses = mockWarehouses
 const products = mockProducts
@@ -305,12 +341,38 @@ function handleAdd() {
   dialogVisible.value = true
 }
 
+function generateMockDetails(totalQty) {
+  const detailCount = Math.floor(Math.random() * 3) + 1
+  const details = []
+  const avgQty = Math.ceil(totalQty / detailCount)
+
+  for (let i = 0; i < detailCount; i++) {
+    const product = products[i % products.length]
+    const quantity = i < detailCount - 1 ? avgQty : totalQty - avgQty * (detailCount - 1)
+    details.push({
+      productId: product?.id || null,
+      productName: product?.name || '',
+      productCode: product?.code || '',
+      quantity: Math.max(1, quantity)
+    })
+  }
+  return details
+}
+
 function handleEdit(row) {
-  ElMessage.info('编辑功能演示')
+  Object.assign(form, { ...row })
+  const mockDetails = generateMockDetails(row.totalQty || 1)
+  form.details = mockDetails.map(d => ({
+    productId: d.productId,
+    quantity: d.quantity
+  }))
+  dialogVisible.value = true
 }
 
 function handleView(row) {
-  ElMessage.info('查看详情功能演示')
+  viewData.value = { ...row }
+  viewDetails.value = generateMockDetails(row.totalQty || 1)
+  viewDialogVisible.value = true
 }
 
 function addDetail() {

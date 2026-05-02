@@ -107,6 +107,35 @@
         @current-change="handleCurrentChange"
       />
     </div>
+
+    <el-dialog
+      v-model="viewDialogVisible"
+      title="库存预警详情"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="预警类型">
+          <el-tag :type="viewData.type === 1 ? 'danger' : 'warning'">{{ viewData.typeName }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="状态">
+          <el-tag :type="viewData.status === 1 ? 'success' : 'warning'">{{ viewData.statusName }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="商品编码">{{ viewData.productCode }}</el-descriptions-item>
+        <el-descriptions-item label="商品名称">{{ viewData.productName }}</el-descriptions-item>
+        <el-descriptions-item label="所属仓库">{{ viewData.warehouseName }}</el-descriptions-item>
+        <el-descriptions-item label="当前库存">
+          <span :style="{ color: viewData.type === 1 ? '#f56c6c' : '#e6a23c' }">{{ viewData.currentQty }}</span>
+        </el-descriptions-item>
+        <el-descriptions-item label="预警阈值">{{ viewData.limitQty }}</el-descriptions-item>
+        <el-descriptions-item label="预警时间">{{ viewData.alarmTime }}</el-descriptions-item>
+        <el-descriptions-item label="处理人">{{ viewData.handleUser || '未处理' }}</el-descriptions-item>
+        <el-descriptions-item label="处理时间">{{ viewData.handleTime || '未处理' }}</el-descriptions-item>
+      </el-descriptions>
+      <template #footer>
+        <el-button @click="viewDialogVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -116,6 +145,8 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { mockStockAlarm, getMockList } from '@/mock'
 
 const loading = ref(false)
+const viewDialogVisible = ref(false)
+const viewData = ref({})
 
 const searchForm = reactive({
   keyword: '',
@@ -183,7 +214,8 @@ function handleCurrentChange(page) {
 }
 
 function handleView(row) {
-  ElMessage.info('查看详情功能演示')
+  viewData.value = { ...row }
+  viewDialogVisible.value = true
 }
 
 function handleProcess(row) {

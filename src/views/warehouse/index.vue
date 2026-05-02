@@ -175,9 +175,18 @@ const form = reactive({ ...defaultForm })
 const isEdit = computed(() => !!form.id)
 const dialogTitle = computed(() => isEdit.value ? '编辑仓库' : '新增仓库')
 
+const validatePhone = (rule, value, callback) => {
+  if (value && !/^1[3-9]\d{9}$/.test(value)) {
+    callback(new Error('请输入正确的手机号格式'))
+  } else {
+    callback()
+  }
+}
+
 const rules = {
   code: [{ required: true, message: '请输入仓库编码', trigger: 'blur' }],
-  name: [{ required: true, message: '请输入仓库名称', trigger: 'blur' }]
+  name: [{ required: true, message: '请输入仓库名称', trigger: 'blur' }],
+  phone: [{ validator: validatePhone, trigger: 'blur' }]
 }
 
 function loadData() {

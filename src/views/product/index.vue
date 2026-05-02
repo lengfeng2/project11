@@ -123,7 +123,7 @@
     <el-dialog
       v-model="dialogVisible"
       :title="dialogTitle"
-      width="700px"
+      width="850px"
       :close-on-click-modal="false"
     >
       <el-form
@@ -187,41 +187,43 @@
           </el-col>
         </el-row>
         <el-row :gutter="20">
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="采购价" prop="purchasePrice">
               <el-input-number
                 v-model="form.purchasePrice"
                 :min="0"
                 :precision="2"
-                style="width: 100%"
+                style="width: 180px"
               />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
+          <el-col :span="12">
             <el-form-item label="销售价" prop="salePrice">
               <el-input-number
                 v-model="form.salePrice"
                 :min="0"
                 :precision="2"
-                style="width: 100%"
+                style="width: 180px"
               />
             </el-form-item>
           </el-col>
-          <el-col :span="4">
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
             <el-form-item label="预警下限" prop="minStock">
               <el-input-number
                 v-model="form.minStock"
                 :min="0"
-                style="width: 100%"
+                style="width: 180px"
               />
             </el-form-item>
           </el-col>
-          <el-col :span="4">
+          <el-col :span="12">
             <el-form-item label="预警上限" prop="maxStock">
               <el-input-number
                 v-model="form.maxStock"
                 :min="0"
-                style="width: 100%"
+                style="width: 180px"
               />
             </el-form-item>
           </el-col>

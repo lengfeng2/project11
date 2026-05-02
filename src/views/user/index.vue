@@ -245,12 +245,30 @@ const validatePass2 = (rule, value, callback) => {
   }
 }
 
+const validatePhone = (rule, value, callback) => {
+  if (value && !/^1[3-9]\d{9}$/.test(value)) {
+    callback(new Error('请输入正确的手机号格式'))
+  } else {
+    callback()
+  }
+}
+
+const validateEmail = (rule, value, callback) => {
+  if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    callback(new Error('请输入正确的邮箱格式'))
+  } else {
+    callback()
+  }
+}
+
 const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
   password: [{ required: true, validator: validatePass, trigger: 'blur' }],
   confirmPassword: [{ required: true, validator: validatePass2, trigger: 'blur' }],
-  roleId: [{ required: true, message: '请选择角色', trigger: 'change' }]
+  roleId: [{ required: true, message: '请选择角色', trigger: 'change' }],
+  phone: [{ validator: validatePhone, trigger: 'blur' }],
+  email: [{ validator: validateEmail, trigger: 'blur' }]
 }
 
 function loadData() {

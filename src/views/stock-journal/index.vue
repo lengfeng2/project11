@@ -100,6 +100,38 @@
         @current-change="handleCurrentChange"
       />
     </div>
+
+    <el-dialog
+      v-model="viewDialogVisible"
+      title="库存流水详情"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="业务单号">{{ viewData.bizNo }}</el-descriptions-item>
+        <el-descriptions-item label="出入库类型">
+          <el-tag :type="viewData.type === 1 ? 'success' : 'danger'">{{ viewData.typeName }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="业务类型">{{ viewData.bizType }}</el-descriptions-item>
+        <el-descriptions-item label="商品编码">{{ viewData.productCode }}</el-descriptions-item>
+        <el-descriptions-item label="商品名称">{{ viewData.productName }}</el-descriptions-item>
+        <el-descriptions-item label="商品分类">{{ viewData.categoryName }}</el-descriptions-item>
+        <el-descriptions-item label="仓库">{{ viewData.warehouseName }}</el-descriptions-item>
+        <el-descriptions-item label="单位">{{ viewData.unit }}</el-descriptions-item>
+        <el-descriptions-item label="变动前数量">{{ viewData.beforeQty }}</el-descriptions-item>
+        <el-descriptions-item label="变动数量">
+          <span :style="{ color: viewData.quantity > 0 ? '#67c23a' : '#f56c6c' }">
+            {{ viewData.quantity > 0 ? '+' : '' }}{{ viewData.quantity }}
+          </span>
+        </el-descriptions-item>
+        <el-descriptions-item label="变动后数量">{{ viewData.afterQty }}</el-descriptions-item>
+        <el-descriptions-item label="操作人">{{ viewData.createUser }}</el-descriptions-item>
+        <el-descriptions-item label="操作时间" :span="2">{{ viewData.createTime }}</el-descriptions-item>
+      </el-descriptions>
+      <template #footer>
+        <el-button @click="viewDialogVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -109,6 +141,8 @@ import { ElMessage } from 'element-plus'
 import { mockStockJournal, mockWarehouses, getMockList } from '@/mock'
 
 const loading = ref(false)
+const viewDialogVisible = ref(false)
+const viewData = ref({})
 
 const warehouses = mockWarehouses
 
@@ -178,7 +212,8 @@ function handleCurrentChange(page) {
 }
 
 function handleView(row) {
-  ElMessage.info('查看详情功能演示')
+  viewData.value = { ...row }
+  viewDialogVisible.value = true
 }
 
 onMounted(() => {

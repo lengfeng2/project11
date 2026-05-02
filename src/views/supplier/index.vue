@@ -184,9 +184,27 @@ const form = reactive({ ...defaultForm })
 const isEdit = computed(() => !!form.id)
 const dialogTitle = computed(() => isEdit.value ? '编辑供应商' : '新增供应商')
 
+const validatePhone = (rule, value, callback) => {
+  if (value && !/^1[3-9]\d{9}$/.test(value)) {
+    callback(new Error('请输入正确的手机号格式'))
+  } else {
+    callback()
+  }
+}
+
+const validateEmail = (rule, value, callback) => {
+  if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    callback(new Error('请输入正确的邮箱格式'))
+  } else {
+    callback()
+  }
+}
+
 const rules = {
   code: [{ required: true, message: '请输入供应商编码', trigger: 'blur' }],
-  name: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }]
+  name: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }],
+  phone: [{ validator: validatePhone, trigger: 'blur' }],
+  email: [{ validator: validateEmail, trigger: 'blur' }]
 }
 
 function loadData() {

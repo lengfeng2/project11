@@ -158,6 +158,36 @@
         <el-button type="primary" :loading="submitLoading" @click="handleSubmit">确定</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog
+      v-model="viewDialogVisible"
+      title="盘点单详情"
+      width="700px"
+      :close-on-click-modal="false"
+    >
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="单据编号">{{ viewData.orderNo }}</el-descriptions-item>
+        <el-descriptions-item label="盘点类型">{{ viewData.typeName }}</el-descriptions-item>
+        <el-descriptions-item label="盘点仓库">{{ viewData.warehouseName }}</el-descriptions-item>
+        <el-descriptions-item label="盘点商品数">{{ viewData.totalQty }}</el-descriptions-item>
+        <el-descriptions-item label="盘盈数量">
+          <span style="color: #67c23a">{{ viewData.profitQty }}</span>
+        </el-descriptions-item>
+        <el-descriptions-item label="盘亏数量">
+          <span style="color: #f56c6c">{{ viewData.lossQty }}</span>
+        </el-descriptions-item>
+        <el-descriptions-item label="状态">
+          <el-tag :type="getStatusType(viewData.status)">{{ viewData.statusName }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="盘点人">{{ viewData.createUser }}</el-descriptions-item>
+        <el-descriptions-item label="创建时间">{{ viewData.createTime }}</el-descriptions-item>
+        <el-descriptions-item label="完成时间">{{ viewData.finishTime || '未完成' }}</el-descriptions-item>
+        <el-descriptions-item label="备注" :span="2">{{ viewData.remark || '无' }}</el-descriptions-item>
+      </el-descriptions>
+      <template #footer>
+        <el-button @click="viewDialogVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -169,8 +199,10 @@ import { mockStockCheck, mockWarehouses, getMockList } from '@/mock'
 const loading = ref(false)
 const submitLoading = ref(false)
 const dialogVisible = ref(false)
+const viewDialogVisible = ref(false)
 const formRef = ref(null)
 
+const viewData = ref({})
 const warehouses = mockWarehouses
 
 const searchForm = reactive({
@@ -259,7 +291,8 @@ function handleAdd() {
 }
 
 function handleView(row) {
-  ElMessage.info('查看详情功能演示')
+  viewData.value = { ...row }
+  viewDialogVisible.value = true
 }
 
 async function handleSubmit() {
